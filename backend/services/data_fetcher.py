@@ -14,6 +14,7 @@ FOREX_PAIRS = {
     "GBP/USD": "GBPUSD=X",
     "USD/CHF": "CHF=X",
     "AUD/USD": "AUDUSD=X",
+    "XAU/USD": "GC=F",
 }
 
 # Timeframe mapping for yfinance
@@ -24,7 +25,7 @@ TF_MAP = {
 
 TF_PERIOD = {
     "1m": "5d", "5m": "60d", "15m": "60d", "30m": "60d",
-    "1h": "730d", "4h": "730d", "1d": "5y", "1wk": "10y",
+    "1h": "365d", "4h": "365d", "1d": "5y", "1wk": "10y",
 }
 
 
@@ -38,13 +39,13 @@ class DataFetcher:
     # ─────────────────────── FOREX ────────────────────────
 
     def get_forex_ohlcv(
-        self, symbol: str = "EURUSD=X", period: str = "730d", interval: str = "1h"
+        self, symbol: str = "EURUSD=X", period: str = "365d", interval: str = "1h"
     ) -> Optional[pd.DataFrame]:
         """Fetch Forex OHLCV from Yahoo Finance (primary, free, ~15min delay)."""
         try:
             ticker = yf.Ticker(symbol)
             interval_yf = TF_MAP.get(interval, "1h")
-            period_yf = TF_PERIOD.get(interval, "730d")
+            period_yf = TF_PERIOD.get(interval, "365d")
             df = ticker.history(period=period_yf, interval=interval_yf)
             if df.empty:
                 logger.warning(f"Empty data for {symbol}")
